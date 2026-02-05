@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minakshi ❤️</title>
+
+<!-- 🌙 Elegant romantic font -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Playfair Display', serif;
+}
+
+body{
+  height:100vh;
+  background: radial-gradient(circle at top, #1b2a4e, #0b132b 65%);
+  overflow:hidden;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  color:#f4f6ff;
+}
+
+/* ⭐ Subtle star background */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  opacity:0.3;
+  animation:twinkle 4s infinite ease-in-out;
+}
+
+@keyframes twinkle{
+  0%,100%{opacity:0.2}
+  50%{opacity:0.8}
+}
+
+/* Card */
+.card{
+  position:relative;
+  z-index:10;
+  width:90%;
+  max-width:360px;
+  padding:42px 30px 46px;
+  text-align:center;
+  background:rgba(255,255,255,0.06);
+  backdrop-filter:blur(16px);
+  border-radius:28px;
+  box-shadow:
+    0 20px 60px rgba(0,0,0,.45),
+    inset 0 0 0 1px rgba(255,255,255,.1);
+}
+
+/* Name with glow */
+.name{
+  font-size:44px;
+  font-weight:700;
+  margin-bottom:16px;
+  background:linear-gradient(
+    90deg,
+    #ffffff,
+    #cdb4ff,
+    #a0c4ff,
+    #ffffff
+  );
+  background-size:300%;
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  animation:glow 6s ease-in-out infinite;
+}
+
+@keyframes glow{
+  0%{background-position:0%}
+  50%{background-position:150%}
+  100%{background-position:300%}
+}
+
+.text{
+  font-size:18px;
+  line-height:1.75;
+  color:#e6e9ff;
+  margin:28px 0 38px;
+}
+
+/* Buttons */
+.buttons{
+  display:flex;
+  gap:16px;
+}
+
+button{
+  flex:1;
+  padding:15px 0;
+  font-size:16px;
+  border:none;
+  border-radius:40px;
+  cursor:pointer;
+  transition:transform .25s ease, box-shadow .25s ease;
+}
+
+/* YES button */
+#yesBtn{
+  background:linear-gradient(135deg,#cdb4ff,#a0c4ff);
+  color:#1c2541;
+  font-weight:600;
+  box-shadow:0 10px 30px rgba(160,196,255,.4);
+}
+
+#yesBtn:hover{
+  transform:scale(1.05);
+}
+
+/* NO button */
+#noBtn{
+  background:rgba(255,255,255,.12);
+  color:#f4f6ff;
+}
+
+/* Final message */
+.final-message{
+  margin-top:30px;
+  font-size:17px;
+  line-height:1.75;
+  color:#f0f2ff;
+  opacity:0;
+  transition:opacity 1s ease;
+}
+.final-message.show{
+  opacity:1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="name">Minakshi ❤️</div>
+
+  <div class="text" id="question">
+    Tonight feels a little quieter,  
+    a little more special.  
+    <br><br>
+    So I wanted to say this simply,  
+    and honestly, from my heart.  
+    <br><br>
+    Would you like to be my Valentine?
+  </div>
+
+  <div class="buttons" id="buttons">
+    <button id="yesBtn">YES 💕</button>
+    <button id="noBtn">NO 😅</button>
+  </div>
+
+  <div class="final-message" id="finalMsg">
+    Thank you for saying yes.  
+    <br><br>
+    On a night meant for love,  
+    your answer feels especially meaningful to me.  
+    <br><br>
+    Whenever you feel comfortable,  
+    I’d really love to hear from you 🤍
+  </div>
+</div>
+
+<script>
+/* ⭐ Generate stars */
+for(let i=0;i<80;i++){
+  const star=document.createElement("div");
+  star.className="star";
+  star.style.left=Math.random()*100+"vw";
+  star.style.top=Math.random()*100+"vh";
+  star.style.animationDelay=Math.random()*4+"s";
+  document.body.appendChild(star);
+}
+
+/* YES click */
+document.getElementById("yesBtn").onclick=()=>{
+  document.getElementById("buttons").style.display="none";
+  document.getElementById("question").style.display="none";
+  document.getElementById("finalMsg").classList.add("show");
+};
+
+/* NO playful escape */
+const noBtn=document.getElementById("noBtn");
+function escape(){
+  noBtn.style.transform =
+    `translate(${Math.random()*120-60}px,${Math.random()*120-60}px)`;
+}
+noBtn.onmouseover = escape;
+noBtn.ontouchstart = escape;
+</script>
+
+</body>
+</html>
